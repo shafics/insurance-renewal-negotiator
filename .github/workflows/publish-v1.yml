@@ -1,0 +1,40 @@
+name: Publish verified v1.0.0 archives
+on:
+  push:
+    branches: ["release/v1.0.0"]
+    paths: [".github/workflows/publish-v1.yml"]
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'shafics/insurance-renewal-negotiator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - name: Verify tested public downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in insurance-renewal-negotiator.zip source.zip SHA256SUMS.txt; do
+            curl --fail --silent --show-error --retry 2 "https://depthfirst.dev/skills/insurance/$file" -o "$file"
+          done
+          echo "bb042ebfcb6df9263107962d0ad4908e3266de35483f65459a2a590283e35582  SHA256SUMS.txt" | sha256sum -c -
+          grep -E '  (insurance-renewal-negotiator|source)\.zip$' SHA256SUMS.txt | sha256sum -c -
+          cat > notes.md <<'NOTES'
+          [Open the live app](https://depthfirst.dev/skills/insurance) · [Example report](https://depthfirst.dev/skills/insurance/example.pdf)
+
+          In the fictional Sarasota example, home costs $150 less per year and auto costs $180 more. The household would pay $30 more annually. Check the deductible change, request matching terms in English or Spanish and record revised offers.
+
+          The app processes documents in the browser. Florida home and auto are the primary workflows. Verify the source pages before using any extracted values. No insurance sales or carrier connections.
+
+          [GitHub Actions](https://github.com/shafics/insurance-renewal-negotiator/actions/runs/51694103260) passed 34 automated checks and 33 end-to-end tests across Chromium, Firefox and WebKit. The [benchmark](https://github.com/shafics/insurance-renewal-negotiator/blob/v1.0.0/docs/benchmark.json) covered five fields on 32 synthetic PDFs, including 12 scans.
+
+          The attached checksums cover DepthFirst downloads. GitHub generates separate source archives.
+          NOTES
+      - name: Tag tested commit and publish both archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: shafics/insurance-renewal-negotiator
+        run: |
+          gh release create v1.0.0 --target 2357ce7f35bb474764f0b26dfd75eee142b9383d --title 'Insurance Renewal Negotiator v1.0.0' --notes-file notes.md insurance-renewal-negotiator.zip source.zip SHA256SUMS.txt
