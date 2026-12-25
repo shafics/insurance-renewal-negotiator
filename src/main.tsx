@@ -54,6 +54,8 @@ import {
 } from "./core.ts";
 import { Editor } from "./Editor.tsx";
 import { Modal, Exports, Track, Toolkit, repo } from "./Tools.tsx";
+import { Savings } from "./Savings.tsx";
+import { PiggyBank, Play, ChartNoAxesCombined } from "lucide-react";
 import { House } from "./House.tsx";
 import "./style.css";
 const delta = (n: number | null) =>
@@ -390,6 +392,11 @@ function Summary({
                     usd(active.priceDelta) +
                     " erases the primary difference. "
                   : ""}
+                {active.household !== null &&
+                active.first !== null &&
+                active.household !== active.first
+                  ? "First year · " + delta(active.first) + ". "
+                  : ""}
                 {issue
                   ? "The difference is unverified."
                   : "Projection on reviewed terms."}
@@ -658,6 +665,8 @@ function App() {
   const [t, T] = useState<Case>(demo),
     [selected, S] = useState("case3"),
     [tab, P] = useState(0),
+    [step, setStep] = useState(0),
+    [tour, setTour] = useState(0),
     [editing, E] = useState<Offer>(),
     [modal, M] = useState(""),
     [dirty, D] = useState(false),
@@ -735,10 +744,25 @@ function App() {
       go(0);
     }
   }
+  const guide = [
+    [
+      "Compare the household",
+      "The fictional outside offer looks $420 cheaper per year. Its hurricane deductible rises from 2% to 5% of $500,000. That’s $15,000 more deductible exposure.",
+    ],
+    [
+      "Ask for matching terms",
+      "The revised offer cuts home premiums by $150, but adds $90 per six-month auto term. At the same auto rate for the next term, the household pays $30 more per year.",
+    ],
+    [
+      "Check what you actually pay",
+      "The revised renewal is $200 lower on the reviewed terms. Check fees and credits under Savings before counting any benefit. Track actual payments only after checking written records.",
+    ],
+  ];
   const nav = [
     ["Comparison", Scale],
     ["Documents", Files],
     ["Ask & track", MessageSquareText],
+    ["Savings", PiggyBank],
   ] as const;
   return (
     <>
@@ -756,7 +780,10 @@ function App() {
                 disabled={!!editing}
                 key={n}
                 aria-current={tab === i && !editing ? "page" : undefined}
-                onClick={() => go(i)}
+                onClick={() => {
+                  setStep(0);
+                  go(i);
+                }}
               >
                 <I />
                 {n}
@@ -826,6 +853,18 @@ function App() {
                     <button onClick={() => M("Start a review")}>
                       Enter manually
                     </button>
+                    {t.demo && (
+                      <button
+                        className="link tourLink"
+                        onClick={() => {
+                          setTour(0);
+                          M("30-second tour");
+                        }}
+                      >
+                        <Play />
+                        30-second tour
+                      </button>
+                    )}
                   </div>
                 </div>
               </section>
@@ -880,6 +919,48 @@ function App() {
                     ask={() => go(2)}
                   />
                 )}
+                {tab === 0 && (
+                  <div className="panel jump">
+                    <div>
+                      <h3>Build your renewal plan</h3>
+                      <small>
+                        Check discounts, compare switching costs and practice
+                        your request.
+                      </small>
+                    </div>
+                    <div className="buttons">
+                      {t.state === "FL" &&
+                        ["Auto", "Home"].includes(t.product) && (
+                          <button
+                            onClick={() => {
+                              setStep(0);
+                              go(3);
+                            }}
+                          >
+                            <ChartNoAxesCombined /> Live Florida rates
+                          </button>
+                        )}
+                      <button
+                        onClick={() => {
+                          setStep(1);
+                          go(3);
+                        }}
+                      >
+                        Check discounts <ArrowRight />
+                      </button>
+                    </div>
+                  </div>
+                )}
+                {tab === 3 && (
+                  <Savings
+                    t={t}
+                    o={active}
+                    start={step}
+                    select={S}
+                    edit={edit}
+                    save={save}
+                  />
+                )}
                 {tab === 1 && (
                   <Versions
                     t={t}
@@ -922,8 +1003,7 @@ function App() {
         <footer>
           <div>
             <b>
-              <LockKeyhole />
-              Document processing stays in this tab.
+              <LockKeyhole /> v1.1 · Document processing stays in this tab.
             </b>{" "}
             Save a backup before leaving. Hosting may log ordinary page visits.
             Consult a licensed professional about coverage. No sales, policy
@@ -945,7 +1025,32 @@ function App() {
       </main>
       {modal && (
         <Modal title={modal} close={() => M("")}>
-          {modal === "Toolkit" ? (
+          {modal === "30-second tour" ? (
+            <div className="tour">
+              <small>Fictional household · {tour + 1} / 3</small>
+              <h3>{guide[tour][0]}</h3>
+              <p>{guide[tour][1]}</p>
+              <div className="buttons">
+                {tour > 0 && (
+                  <button onClick={() => setTour(tour - 1)}>Back</button>
+                )}
+                <button
+                  className="primary"
+                  onClick={() => {
+                    if (tour < 2) setTour(tour + 1);
+                    else {
+                      S("case4");
+                      setStep(2);
+                      go(3);
+                    }
+                  }}
+                >
+                  {tour === 2 ? "Try switching costs" : "Next step"}{" "}
+                  <ArrowRight />
+                </button>
+              </div>
+            </div>
+          ) : modal === "Toolkit" ? (
             <Toolkit />
           ) : modal === "Export and restore" ? (
             <Exports t={t} o={active} replace={(x) => replace(x)} />

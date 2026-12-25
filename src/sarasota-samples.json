@@ -1,0 +1,494 @@
+{
+  "1": [
+    {
+      "name": "THE STANDARD FIRE INSURANCE COMPANY",
+      "sample": 551
+    },
+    {
+      "name": "FLORIDA FARM BUREAU CASUALTY INSURANCE COMPANY",
+      "sample": 1165
+    },
+    {
+      "name": "SOUTHERN-OWNERS INSURANCE COMPANY",
+      "sample": 1286
+    },
+    {
+      "name": "UNITED SERVICES AUTOMOBILE ASSOCIATION",
+      "sample": 1355
+    },
+    {
+      "name": "USAA CASUALTY INSURANCE COMPANY",
+      "sample": 1394
+    },
+    {
+      "name": "PROGRESSIVE AMERICAN INSURANCE COMPANY",
+      "sample": 1268
+    },
+    {
+      "name": "SAFECO INSURANCE COMPANY OF ILLINOIS",
+      "sample": 1667
+    },
+    {
+      "name": "USAA GENERAL INDEMNITY COMPANY",
+      "sample": 1458
+    },
+    {
+      "name": "PROGRESSIVE SELECT INSURANCE COMPANY",
+      "sample": 1204
+    },
+    {
+      "name": "AUTO CLUB INSURANCE COMPANY OF FLORIDA",
+      "sample": 1507
+    },
+    {
+      "name": "ALLSTATE FIRE AND CASUALTY INSURANCE COMPANY",
+      "sample": 1846
+    },
+    {
+      "name": "GARRISON PROPERTY AND CASUALTY INSURANCE COMPANY",
+      "sample": 1737
+    },
+    {
+      "name": "GEICO CASUALTY COMPANY",
+      "sample": 1504
+    },
+    {
+      "name": "LIBERTY MUTUAL PERSONAL INSURANCE COMPANY",
+      "sample": 2269
+    },
+    {
+      "name": "ALLSTATE INSURANCE COMPANY",
+      "sample": 2041
+    },
+    {
+      "name": "GEICO INDEMNITY COMPANY",
+      "sample": 3207
+    },
+    {
+      "name": "SECURITY NATIONAL INSURANCE COMPANY",
+      "sample": 2073
+    },
+    {
+      "name": "INFINITY AUTO INSURANCE COMPANY",
+      "sample": 2606
+    },
+    {
+      "name": "PEAK PROPERTY AND CASUALTY INSURANCE CORP.",
+      "sample": 3902
+    },
+    {
+      "name": "DIRECT GENERAL INSURANCE COMPANY",
+      "sample": 4499
+    },
+    {
+      "name": "UNITED AUTOMOBILE INSURANCE COMPANY",
+      "sample": 4576
+    }
+  ],
+  "2": [
+    {
+      "name": "THE STANDARD FIRE INSURANCE COMPANY",
+      "sample": 1471
+    },
+    {
+      "name": "UNITED SERVICES AUTOMOBILE ASSOCIATION",
+      "sample": 1978
+    },
+    {
+      "name": "USAA CASUALTY INSURANCE COMPANY",
+      "sample": 2236
+    },
+    {
+      "name": "ALLSTATE NORTH AMERICAN INSURANCE COMPANY",
+      "sample": 2829
+    },
+    {
+      "name": "USAA GENERAL INDEMNITY COMPANY",
+      "sample": 2297
+    },
+    {
+      "name": "FLORIDA FARM BUREAU CASUALTY INSURANCE COMPANY",
+      "sample": 3241
+    },
+    {
+      "name": "SECURITY NATIONAL INSURANCE COMPANY",
+      "sample": 2194
+    },
+    {
+      "name": "ALLSTATE FIRE AND CASUALTY INSURANCE COMPANY",
+      "sample": 4122
+    },
+    {
+      "name": "GEICO INDEMNITY COMPANY",
+      "sample": 4836
+    },
+    {
+      "name": "ALLSTATE INSURANCE COMPANY",
+      "sample": 3775
+    },
+    {
+      "name": "GEICO ADVANTAGE INSURANCE COMPANY",
+      "sample": 4067
+    },
+    {
+      "name": "GEICO MARINE INSURANCE COMPANY",
+      "sample": 4284
+    },
+    {
+      "name": "GEICO CHOICE INSURANCE COMPANY",
+      "sample": 3635
+    },
+    {
+      "name": "PROGRESSIVE SELECT INSURANCE COMPANY",
+      "sample": 4840
+    },
+    {
+      "name": "GEICO CASUALTY COMPANY",
+      "sample": 4842
+    },
+    {
+      "name": "PROGRESSIVE AMERICAN INSURANCE COMPANY",
+      "sample": 6392
+    },
+    {
+      "name": "DIRECT GENERAL INSURANCE COMPANY",
+      "sample": 6271
+    },
+    {
+      "name": "AUTO CLUB INSURANCE COMPANY OF FLORIDA",
+      "sample": 7662
+    },
+    {
+      "name": "PEAK PROPERTY AND CASUALTY INSURANCE CORP.",
+      "sample": 8500
+    },
+    {
+      "name": "INFINITY AUTO INSURANCE COMPANY",
+      "sample": 6081
+    },
+    {
+      "name": "UNITED AUTOMOBILE INSURANCE COMPANY",
+      "sample": 9937
+    }
+  ],
+  "3": [
+    {
+      "name": "THE STANDARD FIRE INSURANCE COMPANY",
+      "sample": 2157
+    },
+    {
+      "name": "FLORIDA FARM BUREAU CASUALTY INSURANCE COMPANY",
+      "sample": 3772
+    },
+    {
+      "name": "UNITED SERVICES AUTOMOBILE ASSOCIATION",
+      "sample": 5410
+    },
+    {
+      "name": "PROGRESSIVE SELECT INSURANCE COMPANY",
+      "sample": 3760
+    },
+    {
+      "name": "USAA CASUALTY INSURANCE COMPANY",
+      "sample": 5995
+    },
+    {
+      "name": "PROGRESSIVE AMERICAN INSURANCE COMPANY",
+      "sample": 4586
+    },
+    {
+      "name": "USAA GENERAL INDEMNITY COMPANY",
+      "sample": 5765
+    },
+    {
+      "name": "AUTO CLUB INSURANCE COMPANY OF FLORIDA",
+      "sample": 6457
+    },
+    {
+      "name": "LIBERTY MUTUAL PERSONAL INSURANCE COMPANY",
+      "sample": 5498
+    },
+    {
+      "name": "GARRISON PROPERTY AND CASUALTY INSURANCE COMPANY",
+      "sample": 6761
+    },
+    {
+      "name": "SOUTHERN-OWNERS INSURANCE COMPANY",
+      "sample": 8237
+    },
+    {
+      "name": "SAFECO INSURANCE COMPANY OF ILLINOIS",
+      "sample": 7163
+    },
+    {
+      "name": "SECURITY NATIONAL INSURANCE COMPANY",
+      "sample": 6539
+    },
+    {
+      "name": "ALLSTATE FIRE AND CASUALTY INSURANCE COMPANY",
+      "sample": 7630
+    },
+    {
+      "name": "GEICO CASUALTY COMPANY",
+      "sample": 7082
+    },
+    {
+      "name": "GEICO INDEMNITY COMPANY",
+      "sample": 10066
+    },
+    {
+      "name": "PEAK PROPERTY AND CASUALTY INSURANCE CORP.",
+      "sample": 11671
+    },
+    {
+      "name": "DIRECT GENERAL INSURANCE COMPANY",
+      "sample": 13680
+    },
+    {
+      "name": "ALLSTATE INSURANCE COMPANY",
+      "sample": 16191
+    },
+    {
+      "name": "INFINITY AUTO INSURANCE COMPANY",
+      "sample": 18842
+    },
+    {
+      "name": "UNITED AUTOMOBILE INSURANCE COMPANY",
+      "sample": 22257
+    }
+  ],
+  "4": [
+    {
+      "name": "HOMEOWNERS CHOICE PROPERTY & CASUALTY INSURANCE COMPANY, INC.",
+      "sample": 3226
+    },
+    {
+      "name": "CASTLE KEY INDEMNITY COMPANY",
+      "sample": 3484
+    },
+    {
+      "name": "AMERICAN STRATEGIC INSURANCE CORP.",
+      "sample": 3670
+    },
+    {
+      "name": "UNITED SERVICES AUTOMOBILE ASSOCIATION",
+      "sample": 4012
+    },
+    {
+      "name": "STATE FARM FLORIDA INSURANCE COMPANY",
+      "sample": 4384
+    },
+    {
+      "name": "TYPTAP INSURANCE COMPANY",
+      "sample": 4580
+    },
+    {
+      "name": "USAA CASUALTY INSURANCE COMPANY",
+      "sample": 4700
+    },
+    {
+      "name": "PATRIOT SELECT PROPERTY AND CASUALTY INSURANCE COMPANY",
+      "sample": 5121
+    },
+    {
+      "name": "HERITAGE PROPERTY & CASUALTY INSURANCE COMPANY",
+      "sample": 5310
+    },
+    {
+      "name": "CYPRESS PROPERTY & CASUALTY INSURANCE COMPANY",
+      "sample": 5474
+    },
+    {
+      "name": "PEOPLE'S TRUST INSURANCE COMPANY",
+      "sample": 5756
+    },
+    {
+      "name": "AUTO CLUB INSURANCE COMPANY OF FLORIDA",
+      "sample": 5957
+    },
+    {
+      "name": "UNIVERSAL PROPERTY & CASUALTY INSURANCE COMPANY",
+      "sample": 6048
+    },
+    {
+      "name": "SECURITY FIRST INSURANCE COMPANY",
+      "sample": 6052
+    },
+    {
+      "name": "SOUTHERN OAK INSURANCE COMPANY",
+      "sample": 6925
+    },
+    {
+      "name": "MONARCH NATIONAL INSURANCE COMPANY",
+      "sample": 8020
+    },
+    {
+      "name": "SLIDE INSURANCE COMPANY",
+      "sample": 9839
+    },
+    {
+      "name": "FLORIDA FARM BUREAU CASUALTY INSURANCE COMPANY",
+      "sample": 10051
+    },
+    {
+      "name": "MANATEE INSURANCE EXCHANGE",
+      "sample": 10263
+    }
+  ],
+  "5": [
+    {
+      "name": "CASTLE KEY INDEMNITY COMPANY",
+      "sample": 1589
+    },
+    {
+      "name": "TYPTAP INSURANCE COMPANY",
+      "sample": 1664
+    },
+    {
+      "name": "HERITAGE PROPERTY & CASUALTY INSURANCE COMPANY",
+      "sample": 1693
+    },
+    {
+      "name": "MONARCH NATIONAL INSURANCE COMPANY",
+      "sample": 1729
+    },
+    {
+      "name": "AMERICAN STRATEGIC INSURANCE CORP.",
+      "sample": 1894
+    },
+    {
+      "name": "PEOPLE'S TRUST INSURANCE COMPANY",
+      "sample": 1949
+    },
+    {
+      "name": "SOUTHERN OAK INSURANCE COMPANY",
+      "sample": 2050
+    },
+    {
+      "name": "UNIVERSAL PROPERTY & CASUALTY INSURANCE COMPANY",
+      "sample": 2062
+    },
+    {
+      "name": "HOMEOWNERS CHOICE PROPERTY & CASUALTY INSURANCE COMPANY, INC.",
+      "sample": 2066
+    },
+    {
+      "name": "STATE FARM FLORIDA INSURANCE COMPANY",
+      "sample": 2209
+    },
+    {
+      "name": "UNITED SERVICES AUTOMOBILE ASSOCIATION",
+      "sample": 2368
+    },
+    {
+      "name": "MANATEE INSURANCE EXCHANGE",
+      "sample": 2395
+    },
+    {
+      "name": "FLORIDA FARM BUREAU CASUALTY INSURANCE COMPANY",
+      "sample": 2679
+    },
+    {
+      "name": "USAA CASUALTY INSURANCE COMPANY",
+      "sample": 2895
+    },
+    {
+      "name": "PATRIOT SELECT PROPERTY AND CASUALTY INSURANCE COMPANY",
+      "sample": 2909
+    },
+    {
+      "name": "SECURITY FIRST INSURANCE COMPANY",
+      "sample": 3013
+    },
+    {
+      "name": "AUTO CLUB INSURANCE COMPANY OF FLORIDA",
+      "sample": 3025
+    },
+    {
+      "name": "SLIDE INSURANCE COMPANY",
+      "sample": 3518
+    },
+    {
+      "name": "CYPRESS PROPERTY & CASUALTY INSURANCE COMPANY",
+      "sample": 3855
+    }
+  ],
+  "6": [
+    {
+      "name": "CASTLE KEY INDEMNITY COMPANY",
+      "sample": 2690
+    },
+    {
+      "name": "AMERICAN STRATEGIC INSURANCE CORP.",
+      "sample": 2871
+    },
+    {
+      "name": "TYPTAP INSURANCE COMPANY",
+      "sample": 3398
+    },
+    {
+      "name": "UNITED SERVICES AUTOMOBILE ASSOCIATION",
+      "sample": 3530
+    },
+    {
+      "name": "MONARCH NATIONAL INSURANCE COMPANY",
+      "sample": 3534
+    },
+    {
+      "name": "STATE FARM FLORIDA INSURANCE COMPANY",
+      "sample": 3547
+    },
+    {
+      "name": "HOMEOWNERS CHOICE PROPERTY & CASUALTY INSURANCE COMPANY, INC.",
+      "sample": 3871
+    },
+    {
+      "name": "FLORIDA FARM BUREAU CASUALTY INSURANCE COMPANY",
+      "sample": 4091
+    },
+    {
+      "name": "USAA CASUALTY INSURANCE COMPANY",
+      "sample": 4283
+    },
+    {
+      "name": "UNIVERSAL PROPERTY & CASUALTY INSURANCE COMPANY",
+      "sample": 4368
+    },
+    {
+      "name": "HERITAGE PROPERTY & CASUALTY INSURANCE COMPANY",
+      "sample": 4515
+    },
+    {
+      "name": "PEOPLE'S TRUST INSURANCE COMPANY",
+      "sample": 4606
+    },
+    {
+      "name": "SOUTHERN OAK INSURANCE COMPANY",
+      "sample": 5274
+    },
+    {
+      "name": "CYPRESS PROPERTY & CASUALTY INSURANCE COMPANY",
+      "sample": 5498
+    },
+    {
+      "name": "AUTO CLUB INSURANCE COMPANY OF FLORIDA",
+      "sample": 5751
+    },
+    {
+      "name": "PATRIOT SELECT PROPERTY AND CASUALTY INSURANCE COMPANY",
+      "sample": 5953
+    },
+    {
+      "name": "SECURITY FIRST INSURANCE COMPANY",
+      "sample": 6106
+    },
+    {
+      "name": "SLIDE INSURANCE COMPANY",
+      "sample": 7165
+    },
+    {
+      "name": "MANATEE INSURANCE EXCHANGE",
+      "sample": 7208
+    }
+  ]
+}

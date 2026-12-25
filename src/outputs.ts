@@ -75,8 +75,18 @@ export const sheet = (t: Case) =>
     ],
     ...summary(t),
   ]);
-export function reminders(o: Offer, days: number[], now = new Date()) {
-  const when = read(o, "deadline") || read(o, "end");
+export function reminders(
+  o: Offer,
+  days: number[],
+  now = new Date(),
+  target?: string,
+) {
+  const when = target ?? (read(o, "deadline") || read(o, "end"));
+  if (
+    !days.length ||
+    days.some((n) => !Number.isInteger(n) || n < 0 || n > 365)
+  )
+    throw Error("Invalid reminder offsets");
   if (!iso(when)) throw Error("Confirm a deadline or expiration date first.");
   const stamp = now.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   const date = (n: number) =>
@@ -89,7 +99,7 @@ export function reminders(o: Offer, days: number[], now = new Date()) {
     "VERSION:2.0",
     "PRODID:-//DepthFirst//Insurance//EN",
     "CALSCALE:GREGORIAN",
-    ...days.flatMap((n) => [
+    ...[...new Set(days)].flatMap((n) => [
       "BEGIN:VEVENT",
       "UID:" + o.id.slice(0, 36) + "-" + n + "@depthfirst.dev",
       "DTSTAMP:" + stamp,

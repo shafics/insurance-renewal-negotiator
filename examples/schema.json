@@ -202,6 +202,43 @@
         "additionalProperties": false
       }
     },
+    "outcomes": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "before": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99999999999
+          },
+          "after": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99999999999
+          },
+          "attested": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "before",
+          "after",
+          "attested"
+        ],
+        "additionalProperties": false
+      }
+    },
     "log": {
       "maxItems": 500,
       "type": "array",

@@ -233,6 +233,12 @@ export function Editor({
             )}
           </div>
         )}
+        {f?.state === "Conflicting" && (
+          <small className="alert">
+            Check the original sign and amount. Resolve conflicts before
+            verifying. Enter a confirmed credit separately as a positive amount.
+          </small>
+        )}
         {f?.history?.length ? (
           <small>Earlier value · {f.history.at(-1)}</small>
         ) : null}
@@ -403,7 +409,7 @@ export function Editor({
                 "Costs and payments",
                 costFields.filter((k) => k !== "auto"),
                 false,
-                "Only enter extra amounts outside the term premium. List the actual installments, including credited deposit, separated by semicolons. Other annual cost includes related policies. Include only attributable expenses and refunds in one-time adjustments.",
+                "Only enter extra amounts outside the term premium. List the actual installments, including credited deposit, separated by semicolons. Other annual cost includes related policies. Break out cancellation, overlap and confirmed refunds. Enter annual bundle loss only if absent from all other premiums. Add each amount once.",
               )}
               {t.product === "Home" &&
                 block(

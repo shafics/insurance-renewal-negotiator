@@ -130,10 +130,14 @@ export async function parseFile(
         const page = await doc.getPage(i),
           items = await page.getTextContent();
         let text = "",
-          last = 0;
+          last = 0,
+          right = 0;
         for (const item of items.items) {
           if (!("str" in item)) continue;
-          if (Math.abs(last - item.transform[5]) > 3) text += "\n";
+          if (Math.abs(last - item.transform[5]) > 3) {
+            if (!text.endsWith("\n")) text += "\n";
+          } else if (item.transform[4] - right > 12) text += "\t";
+          right = item.transform[4] + item.width;
           last = item.transform[5];
           text += item.str + (item.hasEOL ? "\n" : " ");
           if (text.length > 60000) break;

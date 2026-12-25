@@ -4,6 +4,10 @@
   "buildCommand": "npm run build",
   "rewrites": [
     {
+      "source": "/skills/insurance/market",
+      "destination": "/api/market"
+    },
+    {
       "source": "/skills/insurance",
       "destination": "/index.html"
     },

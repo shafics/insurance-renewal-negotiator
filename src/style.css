@@ -909,7 +909,7 @@ input[type="checkbox"] {
     padding: 17px;
   }
   .hero h1 {
-    margin-top: 40px;
+    margin-top: clamp(46px, 12vw, 66px);
     letter-spacing: -0.055em;
   }
   .intro .kicker {
@@ -977,7 +977,7 @@ input[type="checkbox"] {
     padding: 14px;
   }
   .hero h1 {
-    margin-top: 30px;
+    margin-top: 49px;
   }
   nav {
     gap: 3px;
@@ -1008,4 +1008,222 @@ input[type="checkbox"] {
 }
 .fieldbox {
   min-width: 0;
+}
+
+.planner {
+  display: grid;
+  grid-template-columns: 266px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.planMenu label {
+  margin-top: 0;
+}
+.planMenu small,
+.task small,
+.gapCheck small,
+.jump small {
+  display: block;
+  margin: 6px 0;
+  font-weight: 450;
+  line-height: 1.45;
+}
+.planButtons {
+  display: grid;
+  gap: 4px;
+  margin: 14px 0;
+}
+.planButtons button {
+  justify-content: flex-start;
+  text-align: left;
+  border: none;
+  padding: 12px;
+}
+.planButtons button svg:last-child {
+  margin-left: auto;
+}
+.planButtons button[aria-pressed="true"],
+.answer[aria-pressed="true"] {
+  background: #e6efff;
+  color: #1749a2;
+}
+.task {
+  min-height: 390px;
+  overflow-wrap: anywhere;
+}
+.task h2 {
+  margin-bottom: 10px;
+}
+.task > p,
+.tour > p {
+  margin: 12px 0;
+}
+.task > button,
+.task .buttons,
+.task > h3,
+.task .bar,
+.tour > h3 {
+  margin-top: 14px;
+}
+.task .privacy {
+  margin: 10px 0 18px;
+  max-width: 64ch;
+}
+.task .alert {
+  margin: 14px 0;
+}
+.task .wind,
+.tour {
+  background: #eef5ff;
+  border-radius: 15px;
+  padding: 18px;
+  margin: 18px 0;
+}
+.wind a {
+  display: inline-block;
+  margin-top: 10px;
+}
+.carrierList {
+  max-height: 300px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 12px 0;
+}
+.carrierList label,
+.gapCheck,
+.ledgerLine {
+  border-bottom: 1px solid var(--line);
+  gap: 14px;
+  padding: 12px 10px;
+  cursor: pointer;
+  margin: 0;
+}
+.carrierList strong {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.carrierList label:hover,
+.gapCheck:hover {
+  background: #f1f6fe;
+}
+.carrierList label {
+  font-size: 0.87rem;
+  align-items: center;
+}
+.task .check input {
+  flex: none;
+}
+.task .request {
+  padding-top: 4px;
+}
+.task .answer {
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 54px;
+}
+.task .answer:disabled {
+  opacity: 1;
+}
+.task pre,
+dialog pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.jump {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.hero .tourLink {
+  padding-inline: 6px;
+}
+.hero .intro {
+  max-width: 56%;
+}
+nav button {
+  padding-inline: 10px;
+}
+@media (max-width: 1080px) {
+  nav button svg:not(.scene) {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .hero .intro {
+    max-width: 61%;
+  }
+  .hero .tourLink {
+    padding: 5px 3px;
+  }
+}
+@media (max-width: 800px) {
+  .planner {
+    display: block;
+  }
+  .planButtons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .planButtons button {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    background: #f6f8fb;
+    padding: 8px 2px;
+    font-size: 0.81rem;
+  }
+  .planButtons button svg:last-child {
+    display: none;
+  }
+  .planMenu small {
+    font-size: 0.78rem;
+  }
+  .task {
+    min-height: 0;
+  }
+  .planMenu {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 720px) {
+  .hero .intro {
+    max-width: 100%;
+  }
+  .hero .tourLink {
+    min-height: 32px;
+    min-width: 100%;
+    justify-content: flex-start;
+  }
+  .top nav {
+    gap: 3px;
+  }
+  .top nav button {
+    padding: 8px 3px;
+    font-size: clamp(0.73rem, 3.4vw, 0.9rem);
+  }
+  .task .metrics {
+    grid-template-columns: 1fr;
+  }
+  .task .metrics > div {
+    padding: 10px 14px;
+  }
+  .task .metrics b {
+    font-size: 1.12rem;
+  }
+  .carrierList label {
+    font-size: 0.78rem;
+    gap: 8px;
+  }
+  .gapCheck {
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 359px) {
+  .top nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
 }

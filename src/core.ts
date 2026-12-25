@@ -16,6 +16,10 @@ export const labels: Record<string, string> = {
   fee: "Additional agency / policy fee",
   installments: "Additional installment fees",
   credit: "Verified extra credit",
+  cancellation: "Cancellation charge",
+  overlap: "Overlapping coverage cost",
+  refund: "Confirmed switching refund",
+  lostBundle: "Annual bundle loss outside premiums",
   once: "One-time cost",
   rebate: "One-time credit",
   schedule: "Installment amounts",
@@ -95,7 +99,7 @@ export const basic =
       " ",
     ),
   costFields =
-    "auto related fee tax installments credit once rebate subtotal schedule deposit paid period".split(
+    "auto related fee tax installments credit once rebate cancellation overlap refund lostBundle subtotal schedule deposit paid period".split(
       " ",
     ),
   home =
@@ -183,6 +187,13 @@ export const offerSchema = z.object({
   written: z.boolean(),
   notes: txt,
 });
+function isoDate(s: string) {
+  return (
+    /^\d{4}-\d\d-\d\d$/.test(s) &&
+    Number.isFinite(Date.parse(s)) &&
+    new Date(s).toISOString().startsWith(s)
+  );
+}
 export const schema = z
   .object({
     version: z.literal(1),
@@ -193,6 +204,18 @@ export const schema = z
     bundled: z.boolean(),
     match: z.array(z.string().refine((k) => Object.hasOwn(labels, k))).max(100),
     offers: z.array(offerSchema).max(60),
+    outcomes: z
+      .array(
+        z.object({
+          from: z.string().refine(isoDate),
+          to: z.string().refine(isoDate),
+          before: z.number().int().min(0).max(99999999999),
+          after: z.number().int().min(0).max(99999999999),
+          attested: z.literal(true),
+        }),
+      )
+      .max(100)
+      .optional(),
     log: z
       .array(
         z.object({
@@ -207,6 +230,15 @@ export const schema = z
   })
   .superRefine((t, ctx) => {
     const fail = (message: string) => ctx.addIssue({ code: "custom", message });
+    const outcomes = t.outcomes ?? [];
+    if (
+      outcomes.some(
+        (x, i) =>
+          x.from > x.to ||
+          outcomes.slice(0, i).some((y) => x.from <= y.to && x.to >= y.from),
+      )
+    )
+      fail("Overlapping payment periods");
     const ids = new Set<string>();
     for (const o of t.offers) {
       if (ids.has(o.id) || (o.parent && !ids.has(o.parent)))
@@ -266,10 +298,7 @@ export const amount = (s?: string) => {
   const [n, f = ""] = v.replaceAll(",", "").split(".");
   return Number(n) * 100 + Number(f.padEnd(2, "0"));
 };
-export const iso = (s: string) =>
-  /^\d{4}-\d\d-\d\d$/.test(s) &&
-  Number.isFinite(Date.parse(s)) &&
-  new Date(s).toISOString().startsWith(s);
+export const iso = isoDate;
 export const today = () => {
   const d = new Date();
   return [
@@ -370,8 +399,13 @@ export function cost(t: Case, o: Offer) {
     opt("tax") +
     opt("installments") -
     opt("credit");
-  const once = opt("once") - opt("rebate"),
-    other = opt("related");
+  const once =
+      opt("once") +
+      opt("cancellation") +
+      opt("overlap") -
+      opt("rebate") -
+      opt("refund"),
+    other = opt("related") + opt("lostBundle");
   if (termCost < 0) errors.push("Credits exceed cost");
   if (o.fields.subtotal && opt("subtotal") !== price)
     errors.push("Check itemized total");
@@ -391,6 +425,8 @@ export function cost(t: Case, o: Offer) {
   if (companion === null) errors.push("Confirm companion auto premium");
   const total =
     main === null || companion === null ? null : main + companion * 2 + other;
+  if (total !== null && total + once < 0)
+    errors.push("Credits exceed first-year cost");
   return {
     main,
     total,
@@ -399,7 +435,7 @@ export function cost(t: Case, o: Offer) {
     companion: companion === null ? null : companion * 2,
     other,
     once,
-    first: total === null ? null : total + once,
+    first: total === null || errors.length ? null : total + once,
     term,
     schedule,
   };
@@ -447,6 +483,13 @@ export function required(t: Case) {
 const normalized = (o: Offer, k: string) => {
   const v = shown(o, k).trim().toLowerCase().replace(/\s+/g, " ");
   if (
+    k === "conditions" &&
+    /^(none|no conditions|no pending conditions|sin condiciones pendientes|sin condiciones|no conditions pending)[.!]?$/.test(
+      v,
+    )
+  )
+    return "none";
+  if (
     [
       "dwelling",
       "base",
@@ -464,6 +507,20 @@ const normalized = (o: Offer, k: string) => {
     return amount(v) ?? v;
   return v;
 };
+// Only narrowly worded, affirmative clearances override the condition check.
+// Unfamiliar wording remains open for review instead of inferring approval.
+export function cleared(value: string) {
+  const text = value
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[.!]+$/, "")
+    .replace(/\s+/g, " ");
+  return /^(none|no|n\/a|unconditional|approved without conditions|no (?:pending |outstanding |underwriting )?(?:conditions?|inspections?|requirements?)(?: pending| required| outstanding)?|inspection (?:complete|passed)|sin condiciones(?: pendientes)?|ninguna|no requiere inspeccion|sin requisitos pendientes)$/.test(
+    text,
+  );
+}
 export function compare(
   t: Case,
   o: Offer,
@@ -477,6 +534,8 @@ export function compare(
   const unresolved: string[] = [];
   const historical = o.role === "Previous";
   if (!b) issues.push("Missing baseline");
+  if (b && b.id !== o.id && base)
+    for (const msg of base.errors) issues.push("Baseline · " + msg);
   if (!o.reviewed || !b?.reviewed) issues.push("Review all material terms");
   if (!o.written || !b?.written) issues.push("Obtain written prices");
   if (
@@ -507,6 +566,15 @@ export function compare(
   );
   for (const a of [o, ...(b && o !== b ? [b] : [])]) {
     const exp = read(a, "expires");
+    const due = read(a, "deadline");
+    if (
+      !historical &&
+      a.role !== "Previous" &&
+      a.fields.deadline &&
+      a.fields.deadline.state === "Present" &&
+      (!iso(due) || due < asOf)
+    )
+      issues.push("Check response deadline");
     if (
       !historical &&
       a.role !== "Previous" &&
@@ -532,11 +600,10 @@ export function compare(
     )
       issues.push("Confirm deductible and basis");
     if (
-      /pending|subject to|unverified|inspection required|conditional/i.test(
-        read(a, "conditions"),
-      )
+      a.fields.conditions?.state === "Present" &&
+      !cleared(read(a, "conditions"))
     )
-      issues.push("Underwriting pending");
+      issues.push("Confirm underwriting clearance");
     if (
       t.log.some(
         (e, i, all) =>
@@ -566,7 +633,12 @@ export function compare(
     household = delta(base?.total, row.total),
     first = delta(base?.first, row.first);
   const matched =
-    b?.id !== o.id && !issues.length && !historical && b?.role !== "Previous";
+    base?.total != null &&
+    row.total !== null &&
+    b?.id !== o.id &&
+    !issues.length &&
+    !historical &&
+    b?.role !== "Previous";
   const payment = money(o, "paid"),
     basePay = b ? money(b, "paid") : null;
   const realized =
@@ -588,6 +660,7 @@ export function compare(
     first,
     matched,
     projected: matched ? household : null,
+    projectedFirstYear: matched ? first : null,
     realized,
     percent:
       priceDelta != null && base?.main

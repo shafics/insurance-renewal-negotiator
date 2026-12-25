@@ -2,7 +2,7 @@
   "name": "insurance-renewal-negotiator",
   "private": true,
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "engines": {
     "node": ">=24"
@@ -10,12 +10,13 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "tsc --noEmit",
-    "lint": "npm run check && prettier --check src tests scripts",
+    "lint": "npm run check && prettier --check src tests scripts api",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "dev": "npm run build && node scripts/serve.mjs",
     "e2e": "playwright test",
-    "format": "prettier --write src tests scripts",
+    "format": "prettier --write src tests scripts api",
     "package-check": "node scripts/check.mjs",
+    "live-check": "node scripts/live-check.mjs",
     "demo": "node skills/insurance-renewal-negotiator/scripts/insurance.cjs --demo"
   },
   "dependencies": {

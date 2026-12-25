@@ -1,9 +1,16 @@
+import { GET } from "../api/market.mjs";
 import http from "node:http";
 import fs from "node:fs";
 const config = JSON.parse(fs.readFileSync("vercel.json"));
 http
-  .createServer((req, res) => {
+  .createServer(async (req, res) => {
     const route = new URL(req.url, "http://localhost").pathname;
+    if (route === "/skills/insurance/market" && req.method === "GET") {
+      const r = await GET(new Request(new URL(req.url, "http://localhost")));
+      res.writeHead(r.status, Object.fromEntries(r.headers));
+      res.end(await r.text());
+      return;
+    }
     const file =
       route.replace(/^\/skills\/insurance(?=\/|$)/, "").replace(/^\//, "") ||
       "index.html";
@@ -19,6 +26,7 @@ http
     const type =
       {
         html: "text/html",
+        png: "image/png",
         js: "text/javascript",
         css: "text/css",
         svg: "image/svg+xml",

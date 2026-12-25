@@ -26,6 +26,7 @@ import {
   requestText,
   questionKeys,
 } from "./outputs.ts";
+import { renewalDate } from "./plan.ts";
 export const root = "/skills/insurance/";
 export const repo = "https://github.com/shafics/insurance-renewal-negotiator";
 export function download(
@@ -95,7 +96,8 @@ export function Exports({
 }) {
   const [pass, W] = useState(""),
     [info, I] = useState(""),
-    [days, S] = useState([60, 30, 14, 7]),
+    [when, WDate] = useState(o ? renewalDate(o) : ""),
+    [days, S] = useState([60, 30, 15]),
     [working, B] = useState(false);
   const run = async (f: () => Promise<void> | void) => {
     B(true);
@@ -140,15 +142,21 @@ export function Exports({
       {o && (
         <details>
           <summary>Calendar reminders</summary>
+          <label>
+            Renewal or decision date
+            <input
+              type="date"
+              value={when}
+              onChange={(e) => WDate(e.target.value)}
+            />
+          </label>
           <p>
-            Uses {o.name} ·{" "}
-            {read(o, "deadline") ||
-              read(o, "end") ||
-              "confirm expiration first"}
-            . Choose days before this date.
+            Check the date against your notice. Import this file into your
+            calendar to enable alerts. Past dates may be skipped by your
+            calendar.
           </p>
           <div className="buttons">
-            {[60, 30, 14, 7].map((n) => (
+            {[60, 30, 15, 7].map((n) => (
               <label key={n} className="check">
                 <input
                   type="checkbox"
@@ -166,10 +174,14 @@ export function Exports({
             ))}
           </div>
           <button
-            disabled={!days.length}
+            disabled={!days.length || !when}
             onClick={() =>
               run(() =>
-                download("renewal.ics", reminders(o, days), "text/calendar"),
+                download(
+                  "renewal.ics",
+                  reminders(o, days, new Date(), when),
+                  "text/calendar",
+                ),
               )
             }
           >
@@ -233,6 +245,9 @@ export function Exports({
   );
 }
 export function Toolkit() {
+  const [install, show] = useState("");
+  const command =
+    "npx skills add shafics/insurance-renewal-negotiator --skill insurance-renewal-negotiator";
   return (
     <>
       <p>
@@ -240,6 +255,32 @@ export function Toolkit() {
         offline. Sending a file to another assistant uses that service’s privacy
         settings.
       </p>
+      <details>
+        <summary>Install the agent</summary>
+        <p>
+          Download the agent ZIP and extract its folder into your host’s project
+          skills directory. Review SKILL.md before using it. For compatible
+          hosts, the optional skills CLI can install it from GitHub.
+        </p>
+        <pre>{command}</pre>
+        <button
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(command);
+              show("Installation command copied.");
+            } catch {
+              show("Select and copy the command above.");
+            }
+          }}
+        >
+          Copy install command
+        </button>
+        <small role="status">{install}</small>
+        <p>
+          For ChatGPT or another host without an installer, use the universal
+          prompt below. Keep original policies out of external chats.
+        </p>
+      </details>
       <div className="assets">
         {[
           ["insurance-renewal-negotiator.zip", "Agent skill"],
@@ -258,6 +299,16 @@ export function Toolkit() {
         <a href={repo} rel="noreferrer" target="_blank">
           <BookOpen />
           GitHub repository ↗
+        </a>
+      </div>
+      <hr />
+      <h3>DepthFirst skills</h3>
+      <div className="assets">
+        <a href="/skills/offers" target="_blank" rel="noreferrer">
+          Job Offer Negotiator ↗
+        </a>
+        <a href="/skills/travel" target="_blank" rel="noreferrer">
+          Travel Savings Agent ↗
         </a>
       </div>
       <hr />

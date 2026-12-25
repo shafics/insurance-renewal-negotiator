@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { demo, schema, report, compare, dollars } from "./core.ts";
+import { findings, roofScenarios, renewalDate } from "./plan.ts";
 import { requestText } from "./outputs.ts";
 try {
   const args = process.argv.slice(2);
@@ -23,6 +24,11 @@ try {
         )
         .join("\n"),
     );
+    console.log(
+      "First-year household cost · " + dollars(result.at(-1)!.row.first),
+    );
+    for (const gap of findings(t, offer))
+      console.log(gap.title + " · " + gap.ask);
     console.log(requestText(t, offer, args.includes("--es"), false));
   } else
     console.log(
@@ -30,6 +36,12 @@ try {
         {
           unit: "USD cents",
           versions: result,
+          review: t.offers.map((x) => ({
+            questions: findings(t, x),
+            decisionDate: renewalDate(x),
+            hurricaneScenarios:
+              t.state === "FL" && t.product === "Home" ? roofScenarios(x) : [],
+          })),
           request: requestText(t, offer, args.includes("--es"), false),
         },
         null,
