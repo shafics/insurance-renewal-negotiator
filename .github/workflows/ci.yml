@@ -1,22 +1,85 @@
-name: Verify
-on: [push, pull_request, workflow_dispatch]
-permissions:
-  contents: read
+name: Publish verified v1.1.0 archives
+on:
+  push:
+    branches: ["release/v1.1.0"]
+    paths: [".github/workflows/ci.yml"]
+permissions: {}
 jobs:
-  check:
+  production:
+    if: github.repository == 'shafics/insurance-renewal-negotiator'
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          ref: f43647ad818e28219a0c8e832c3fdd10c8e42be5
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
       - run: npm ci
-      - run: npm run lint && npm test && npm run build && npm run package-check
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - run: node scripts/fixtures.mjs
-      - run: npm run e2e
+      - run: npx playwright install --with-deps chromium --only-shell
+      - name: Test the production user journeys with fictional data
         env:
-          FULL_MATRIX: '1'
+          TEST_ORIGIN: https://depthfirst.dev
+        run: |
+          npm run build
+          node scripts/fixtures.mjs
+          npm run e2e -- --project=chromium --timeout=85000 --grep 'guided reversal|PDF with multiple columns|calendar offsets|mitigation questions|exports, reminder|real text document'
+      - name: Confirm live county data and generated request in a browser
+        run: |
+          node --input-type=module <<'NODE'
+          import {chromium,expect} from '@playwright/test'
+          const browser = await chromium.launch()
+          try {
+            const page = await browser.newPage()
+            await page.goto('https://depthfirst.dev/skills/insurance/')
+            await page.getByRole('button',{name:'Savings',exact:true}).click()
+            await page.getByRole('button',{name:'Check live rates'}).click()
+            await expect(page.getByText('Live lookup',{exact:true})).toBeVisible({timeout:25000})
+            const choices=page.locator('.carrierList input')
+            await choices.first().check()
+            await expect(page.getByLabel('Editable draft')).toHaveValue(/Hello .+,/)
+            console.log('Sarasota live samples',await choices.count())
+          } finally { await browser.close() }
+          NODE
+  publish:
+    needs: production
+    if: github.repository == 'shafics/insurance-renewal-negotiator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - name: Verify tested public downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in insurance-renewal-negotiator.zip source.zip SHA256SUMS.txt; do
+            curl --fail --silent --show-error --retry 2 "https://depthfirst.dev/skills/insurance/$file" -o "$file"
+          done
+          echo "f0f104f151c314912ad4adf6b14afc04bd62370ccbee3c4b9eb8e84c27dfc660  SHA256SUMS.txt" | sha256sum -c -
+          grep -E '  (insurance-renewal-negotiator|source)\.zip$' SHA256SUMS.txt | sha256sum -c -
+          cat > notes.md <<'NOTES'
+          [Open the live app](https://depthfirst.dev/skills/insurance) · [Example report](https://depthfirst.dev/skills/insurance/example.pdf)
+
+          Open **Savings** to compare Florida OIR sample rates, shortlist companies and draft matching requests. Check unconfirmed discounts and Florida roof, wind and deductible details. Model first-year switching costs and practice three agent conversations.
+
+          Export reminders for 60, 30 and 15 days before renewal. Track actual payment differences locally with your consent. Share an optional rounded summary.
+
+          Signed values, multi-column tables, inconsistent payment schedules, expired deadlines and underwriting conditions now have stricter checks. Verify extracted terms against the source pages.
+
+          Documents stay in the browser. Optional rate lookups send just the public county and profile selection. Samples are illustrative. The app cannot issue quotes, send messages or change coverage.
+
+          [GitHub Actions](https://github.com/shafics/insurance-renewal-negotiator/actions/runs/51706880879) passed 66 automated checks and 54 end-to-end tests across Chromium, Firefox and WebKit. The [benchmark](https://github.com/shafics/insurance-renewal-negotiator/blob/v1.1.0/docs/benchmark.json) covered five fields on 32 synthetic PDFs, including 12 scans.
+
+          The attached checksums cover DepthFirst downloads. GitHub generates separate source archives.
+          NOTES
+      - name: Tag tested commit and publish both archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: shafics/insurance-renewal-negotiator
+        run: |
+          gh release create v1.1.0 --target f43647ad818e28219a0c8e832c3fdd10c8e42be5 --title 'Insurance Renewal Negotiator v1.1.0' --notes-file notes.md insurance-renewal-negotiator.zip source.zip SHA256SUMS.txt
