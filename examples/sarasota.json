@@ -1,0 +1,1059 @@
+{
+  "version": 1,
+  "title": "Sarasota home + auto",
+  "product": "Home",
+  "state": "FL",
+  "demo": true,
+  "bundled": true,
+  "offers": [
+    {
+      "name": "Last year",
+      "role": "Previous",
+      "id": "case0",
+      "fields": {
+        "premium": {
+          "value": "4200",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Term premium: 4200",
+          "raw": "4200"
+        },
+        "auto": {
+          "value": "900",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 2,
+          "excerpt": "Companion auto per 6 months: 900",
+          "raw": "900"
+        },
+        "months": {
+          "value": "12",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Term months: 12",
+          "raw": "12"
+        },
+        "start": {
+          "value": "2026-03-01",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Effective date: 2026-03-01",
+          "raw": "2026-03-01"
+        },
+        "end": {
+          "value": "2027-03-01",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Expiration date: 2027-03-01",
+          "raw": "2027-03-01"
+        },
+        "base": {
+          "value": "500000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Hurricane deductible basis: 500000",
+          "raw": "500000"
+        },
+        "dwelling": {
+          "value": "500000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Dwelling limit: 500000",
+          "raw": "500000"
+        },
+        "hurricane": {
+          "value": "2%",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Hurricane deductible: 2%",
+          "raw": "2%"
+        },
+        "exposure": {
+          "value": "Home A • Vehicle A",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Exposure alias: Home A • Vehicle A",
+          "raw": "Home A • Vehicle A"
+        },
+        "conditions": {
+          "value": "None",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Underwriting conditions: None",
+          "raw": "None"
+        },
+        "exclusions": {
+          "value": "Standard schedule A",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Exclusions and endorsements: Standard schedule A",
+          "raw": "Standard schedule A"
+        },
+        "form": {
+          "value": "HO-3",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Policy form: HO-3",
+          "raw": "HO-3"
+        },
+        "discounts": {
+          "value": "As shown in totals",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 2,
+          "excerpt": "Discounts and conditions: As shown in totals",
+          "raw": "As shown in totals"
+        },
+        "bundle": {
+          "value": "Companion cost included separately",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 2,
+          "excerpt": "Bundle requirements: Companion cost included separately",
+          "raw": "Companion cost included separately"
+        },
+        "occupancy": {
+          "value": "Owner occupied",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Occupancy: Owner occupied",
+          "raw": "Owner occupied"
+        },
+        "priorStorm": {
+          "value": "No",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Prior hurricane this year: No",
+          "raw": "No"
+        },
+        "wind": {
+          "value": "Included",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Wind or hail: Included",
+          "raw": "Included"
+        },
+        "roof": {
+          "value": "Replacement cost",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Roof settlement: Replacement cost",
+          "raw": "Replacement cost"
+        },
+        "valuation": {
+          "value": "Replacement cost",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Contents settlement: Replacement cost",
+          "raw": "Replacement cost"
+        },
+        "water": {
+          "value": "10000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Water damage limit: 10000",
+          "raw": "10000"
+        },
+        "liability": {
+          "value": "300000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Personal liability: 300000",
+          "raw": "300000"
+        },
+        "aop": {
+          "value": "2500",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "All other perils: 2500",
+          "raw": "2500"
+        }
+      },
+      "docs": [],
+      "reviewed": true,
+      "written": true,
+      "notes": ""
+    },
+    {
+      "name": "Your renewal",
+      "role": "Renewal",
+      "id": "case1",
+      "fields": {
+        "premium": {
+          "value": "4950",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Term premium: 4950",
+          "raw": "4950"
+        },
+        "auto": {
+          "value": "900",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 2,
+          "excerpt": "Companion auto per 6 months: 900",
+          "raw": "900"
+        },
+        "months": {
+          "value": "12",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Term months: 12",
+          "raw": "12"
+        },
+        "start": {
+          "value": "2027-03-01",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Effective date: 2027-03-01",
+          "raw": "2027-03-01"
+        },
+        "end": {
+          "value": "2028-03-01",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Expiration date: 2028-03-01",
+          "raw": "2028-03-01"
+        },
+        "base": {
+          "value": "500000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Hurricane deductible basis: 500000",
+          "raw": "500000"
+        },
+        "dwelling": {
+          "value": "500000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Dwelling limit: 500000",
+          "raw": "500000"
+        },
+        "hurricane": {
+          "value": "2%",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Hurricane deductible: 2%",
+          "raw": "2%"
+        },
+        "exposure": {
+          "value": "Home A • Vehicle A",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Exposure alias: Home A • Vehicle A",
+          "raw": "Home A • Vehicle A"
+        },
+        "conditions": {
+          "value": "None",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Underwriting conditions: None",
+          "raw": "None"
+        },
+        "exclusions": {
+          "value": "Standard schedule A",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Exclusions and endorsements: Standard schedule A",
+          "raw": "Standard schedule A"
+        },
+        "form": {
+          "value": "HO-3",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Policy form: HO-3",
+          "raw": "HO-3"
+        },
+        "discounts": {
+          "value": "As shown in totals",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 2,
+          "excerpt": "Discounts and conditions: As shown in totals",
+          "raw": "As shown in totals"
+        },
+        "bundle": {
+          "value": "Companion cost included separately",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 2,
+          "excerpt": "Bundle requirements: Companion cost included separately",
+          "raw": "Companion cost included separately"
+        },
+        "occupancy": {
+          "value": "Owner occupied",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Occupancy: Owner occupied",
+          "raw": "Owner occupied"
+        },
+        "priorStorm": {
+          "value": "No",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Prior hurricane this year: No",
+          "raw": "No"
+        },
+        "wind": {
+          "value": "Included",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Wind or hail: Included",
+          "raw": "Included"
+        },
+        "roof": {
+          "value": "Replacement cost",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Roof settlement: Replacement cost",
+          "raw": "Replacement cost"
+        },
+        "valuation": {
+          "value": "Replacement cost",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Contents settlement: Replacement cost",
+          "raw": "Replacement cost"
+        },
+        "water": {
+          "value": "10000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Water damage limit: 10000",
+          "raw": "10000"
+        },
+        "liability": {
+          "value": "300000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Personal liability: 300000",
+          "raw": "300000"
+        },
+        "aop": {
+          "value": "2500",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "All other perils: 2500",
+          "raw": "2500"
+        }
+      },
+      "docs": [],
+      "reviewed": true,
+      "written": true,
+      "notes": ""
+    },
+    {
+      "name": "Outside quote",
+      "role": "Alternative",
+      "id": "case2",
+      "fields": {
+        "premium": {
+          "value": "4350",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Term premium: 4350",
+          "raw": "4350"
+        },
+        "auto": {
+          "value": "990",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 2,
+          "excerpt": "Companion auto per 6 months: 990",
+          "raw": "990"
+        },
+        "months": {
+          "value": "12",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Term months: 12",
+          "raw": "12"
+        },
+        "start": {
+          "value": "2027-03-01",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Effective date: 2027-03-01",
+          "raw": "2027-03-01"
+        },
+        "end": {
+          "value": "2028-03-01",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Expiration date: 2028-03-01",
+          "raw": "2028-03-01"
+        },
+        "base": {
+          "value": "500000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Hurricane deductible basis: 500000",
+          "raw": "500000"
+        },
+        "dwelling": {
+          "value": "500000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Dwelling limit: 500000",
+          "raw": "500000"
+        },
+        "hurricane": {
+          "value": "5%",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Hurricane deductible: 5%",
+          "raw": "5%"
+        },
+        "exposure": {
+          "value": "Home A • Vehicle A",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Exposure alias: Home A • Vehicle A",
+          "raw": "Home A • Vehicle A"
+        },
+        "conditions": {
+          "value": "None",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Underwriting conditions: None",
+          "raw": "None"
+        },
+        "exclusions": {
+          "value": "Standard schedule A",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Exclusions and endorsements: Standard schedule A",
+          "raw": "Standard schedule A"
+        },
+        "form": {
+          "value": "HO-3",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Policy form: HO-3",
+          "raw": "HO-3"
+        },
+        "discounts": {
+          "value": "As shown in totals",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 2,
+          "excerpt": "Discounts and conditions: As shown in totals",
+          "raw": "As shown in totals"
+        },
+        "bundle": {
+          "value": "Companion cost included separately",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 2,
+          "excerpt": "Bundle requirements: Companion cost included separately",
+          "raw": "Companion cost included separately"
+        },
+        "occupancy": {
+          "value": "Owner occupied",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Occupancy: Owner occupied",
+          "raw": "Owner occupied"
+        },
+        "priorStorm": {
+          "value": "No",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Prior hurricane this year: No",
+          "raw": "No"
+        },
+        "wind": {
+          "value": "Included",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Wind or hail: Included",
+          "raw": "Included"
+        },
+        "roof": {
+          "value": "Replacement cost",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Roof settlement: Replacement cost",
+          "raw": "Replacement cost"
+        },
+        "valuation": {
+          "value": "Replacement cost",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Contents settlement: Replacement cost",
+          "raw": "Replacement cost"
+        },
+        "water": {
+          "value": "10000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Water damage limit: 10000",
+          "raw": "10000"
+        },
+        "liability": {
+          "value": "300000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Personal liability: 300000",
+          "raw": "300000"
+        },
+        "aop": {
+          "value": "2500",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "All other perils: 2500",
+          "raw": "2500"
+        }
+      },
+      "docs": [],
+      "reviewed": true,
+      "written": true,
+      "notes": ""
+    },
+    {
+      "name": "Matched revision",
+      "role": "Revision",
+      "id": "case3",
+      "fields": {
+        "premium": {
+          "value": "4800",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Term premium: 4800",
+          "raw": "4800"
+        },
+        "auto": {
+          "value": "990",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 2,
+          "excerpt": "Companion auto per 6 months: 990",
+          "raw": "990"
+        },
+        "months": {
+          "value": "12",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Term months: 12",
+          "raw": "12"
+        },
+        "start": {
+          "value": "2027-03-01",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Effective date: 2027-03-01",
+          "raw": "2027-03-01"
+        },
+        "end": {
+          "value": "2028-03-01",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Expiration date: 2028-03-01",
+          "raw": "2028-03-01"
+        },
+        "base": {
+          "value": "500000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Hurricane deductible basis: 500000",
+          "raw": "500000"
+        },
+        "dwelling": {
+          "value": "500000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Dwelling limit: 500000",
+          "raw": "500000"
+        },
+        "hurricane": {
+          "value": "2%",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Hurricane deductible: 2%",
+          "raw": "2%"
+        },
+        "exposure": {
+          "value": "Home A • Vehicle A",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Exposure alias: Home A • Vehicle A",
+          "raw": "Home A • Vehicle A"
+        },
+        "conditions": {
+          "value": "None",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Underwriting conditions: None",
+          "raw": "None"
+        },
+        "exclusions": {
+          "value": "Standard schedule A",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Exclusions and endorsements: Standard schedule A",
+          "raw": "Standard schedule A"
+        },
+        "form": {
+          "value": "HO-3",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Policy form: HO-3",
+          "raw": "HO-3"
+        },
+        "discounts": {
+          "value": "As shown in totals",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 2,
+          "excerpt": "Discounts and conditions: As shown in totals",
+          "raw": "As shown in totals"
+        },
+        "bundle": {
+          "value": "Companion cost included separately",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 2,
+          "excerpt": "Bundle requirements: Companion cost included separately",
+          "raw": "Companion cost included separately"
+        },
+        "occupancy": {
+          "value": "Owner occupied",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Occupancy: Owner occupied",
+          "raw": "Owner occupied"
+        },
+        "priorStorm": {
+          "value": "No",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Prior hurricane this year: No",
+          "raw": "No"
+        },
+        "wind": {
+          "value": "Included",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Wind or hail: Included",
+          "raw": "Included"
+        },
+        "roof": {
+          "value": "Replacement cost",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Roof settlement: Replacement cost",
+          "raw": "Replacement cost"
+        },
+        "valuation": {
+          "value": "Replacement cost",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Contents settlement: Replacement cost",
+          "raw": "Replacement cost"
+        },
+        "water": {
+          "value": "10000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Water damage limit: 10000",
+          "raw": "10000"
+        },
+        "liability": {
+          "value": "300000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Personal liability: 300000",
+          "raw": "300000"
+        },
+        "aop": {
+          "value": "2500",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "All other perils: 2500",
+          "raw": "2500"
+        }
+      },
+      "docs": [],
+      "reviewed": true,
+      "written": true,
+      "notes": "",
+      "parent": "case2"
+    },
+    {
+      "name": "Revised renewal",
+      "role": "Revision",
+      "id": "case4",
+      "fields": {
+        "premium": {
+          "value": "4750",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Term premium: 4750",
+          "raw": "4750"
+        },
+        "auto": {
+          "value": "900",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 2,
+          "excerpt": "Companion auto per 6 months: 900",
+          "raw": "900"
+        },
+        "months": {
+          "value": "12",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Term months: 12",
+          "raw": "12"
+        },
+        "start": {
+          "value": "2027-03-01",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Effective date: 2027-03-01",
+          "raw": "2027-03-01"
+        },
+        "end": {
+          "value": "2028-03-01",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Expiration date: 2028-03-01",
+          "raw": "2028-03-01"
+        },
+        "base": {
+          "value": "500000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Hurricane deductible basis: 500000",
+          "raw": "500000"
+        },
+        "dwelling": {
+          "value": "500000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Dwelling limit: 500000",
+          "raw": "500000"
+        },
+        "hurricane": {
+          "value": "2%",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Hurricane deductible: 2%",
+          "raw": "2%"
+        },
+        "exposure": {
+          "value": "Home A • Vehicle A",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Exposure alias: Home A • Vehicle A",
+          "raw": "Home A • Vehicle A"
+        },
+        "conditions": {
+          "value": "None",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Underwriting conditions: None",
+          "raw": "None"
+        },
+        "exclusions": {
+          "value": "Standard schedule A",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Exclusions and endorsements: Standard schedule A",
+          "raw": "Standard schedule A"
+        },
+        "form": {
+          "value": "HO-3",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Policy form: HO-3",
+          "raw": "HO-3"
+        },
+        "discounts": {
+          "value": "As shown in totals",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 2,
+          "excerpt": "Discounts and conditions: As shown in totals",
+          "raw": "As shown in totals"
+        },
+        "bundle": {
+          "value": "Companion cost included separately",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 2,
+          "excerpt": "Bundle requirements: Companion cost included separately",
+          "raw": "Companion cost included separately"
+        },
+        "occupancy": {
+          "value": "Owner occupied",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Occupancy: Owner occupied",
+          "raw": "Owner occupied"
+        },
+        "priorStorm": {
+          "value": "No",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Prior hurricane this year: No",
+          "raw": "No"
+        },
+        "wind": {
+          "value": "Included",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Wind or hail: Included",
+          "raw": "Included"
+        },
+        "roof": {
+          "value": "Replacement cost",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Roof settlement: Replacement cost",
+          "raw": "Replacement cost"
+        },
+        "valuation": {
+          "value": "Replacement cost",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Contents settlement: Replacement cost",
+          "raw": "Replacement cost"
+        },
+        "water": {
+          "value": "10000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Water damage limit: 10000",
+          "raw": "10000"
+        },
+        "liability": {
+          "value": "300000",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "Personal liability: 300000",
+          "raw": "300000"
+        },
+        "aop": {
+          "value": "2500",
+          "confirmed": true,
+          "state": "Present",
+          "method": "Example",
+          "page": 1,
+          "excerpt": "All other perils: 2500",
+          "raw": "2500"
+        }
+      },
+      "docs": [],
+      "reviewed": true,
+      "written": true,
+      "notes": "",
+      "parent": "case1"
+    }
+  ],
+  "match": [],
+  "log": []
+}

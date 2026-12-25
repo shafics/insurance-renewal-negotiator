@@ -1,0 +1,4 @@
+interface:
+  display_name: "Insurance Renewal Negotiator"
+  short_description: "Check home and auto costs against revised terms"
+  default_prompt: "Use $insurance-renewal-negotiator to compare my renewal, identify mismatches and draft questions for my agent."

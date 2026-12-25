@@ -1,0 +1,3 @@
+# Deploy and roll back
+
+Use Node 24, npm ci, npm run build and npm run package-check. Test with the commands from README. Deploy only dist with the headers and path mapping in vercel.json. Keep the /skills/insurance route and its descendants isolated. Check both slash variants and asset MIME types. Compare downloaded SHA256SUMS.txt to the local manifest before checking each download. Review the comparison, offline import, revised totals and export with a synthetic fixture. Confirm /, /skills/travel and /skills/offers remain intact. To roll back, promote the last good isolated deployment, or remove only the insurance rewrite after inspecting its diff. Never reset other projects or shared routing rules.

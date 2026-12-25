@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "product": {
+      "type": "string",
+      "enum": [
+        "Home",
+        "Auto",
+        "Condo",
+        "Renters",
+        "Landlord",
+        "Flood",
+        "Umbrella"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "demo": {
+      "type": "boolean"
+    },
+    "bundled": {
+      "type": "boolean"
+    },
+    "match": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "offers": {
+      "maxItems": 60,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,65}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "Previous",
+              "Renewal",
+              "Alternative",
+              "Revision",
+              "Issued",
+              "Payment"
+            ]
+          },
+          "parent": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,65}$"
+          },
+          "fields": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "Present",
+                    "Unknown",
+                    "Unreadable",
+                    "Conflicting",
+                    "Explicitly absent",
+                    "Not applicable"
+                  ]
+                },
+                "confirmed": {
+                  "type": "boolean"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "Manual",
+                    "Text",
+                    "OCR",
+                    "Example"
+                  ]
+                },
+                "page": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100
+                },
+                "excerpt": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "raw": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "history": {
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 400
+                  }
+                },
+                "doc": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_-]{1,65}$"
+                }
+              },
+              "required": [
+                "value",
+                "state",
+                "confirmed",
+                "method"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "docs": {
+            "maxItems": 15,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "hash": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_-]{1,65}$"
+                },
+                "kind": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "added": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "issued": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "pages": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "hash",
+                "kind",
+                "added",
+                "issued",
+                "pages"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "reviewed": {
+            "type": "boolean"
+          },
+          "written": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "role",
+          "fields",
+          "docs",
+          "reviewed",
+          "written",
+          "notes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "log": {
+      "maxItems": 500,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "offer": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,65}$"
+          },
+          "key": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "when": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Open",
+              "Asked",
+              "Answered",
+              "Contradicted",
+              "Confirmed in writing",
+              "Unresolved"
+            ]
+          }
+        },
+        "required": [
+          "offer",
+          "key",
+          "when",
+          "message",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "title",
+    "product",
+    "state",
+    "demo",
+    "bundled",
+    "match",
+    "offers",
+    "log"
+  ],
+  "additionalProperties": false
+}
